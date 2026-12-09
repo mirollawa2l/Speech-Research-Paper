@@ -1,0 +1,11 @@
+{
+  "run": "outputs/metro_dev_terms",
+  "lists": "lists/dev_terms_v1/E3.json",
+  "n_utts": 492,
+  "decoder": "pyctcdecode 0.5.0, no LM, Metro BPE labels with '\u2581'",
+  "weight": 10.0,
+  "beam_width": 100,
+  "beam_prune_logp": -10.0,
+  "token_min_logp": -5.0,
+  "runtime_s": 6.5
+}

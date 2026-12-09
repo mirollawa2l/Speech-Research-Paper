@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 246,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon/terms_rare_v1.txt",
+    "hyps": "outputs/metro_dev_terms/hyps/E0_beam.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": "lists/dev_terms_v1/E3.json"
+  },
+  "totals": {
+    "ref_words": 5698,
+    "word_errors": 473,
+    "ref_chars": 28437,
+    "char_errors": 1148,
+    "eng_ref": 1165,
+    "eng_hyp": 1141,
+    "eng_tp": 1071,
+    "term_ref": 330,
+    "term_hyp": 288,
+    "term_tp": 286,
+    "term_fi": 2,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 5350,
+    "nonterm_errors": 455
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.08301158301158301,
+      "ci95": [
+        0.06589667163437656,
+        0.10359126993227669
+      ]
+    },
+    "cer": {
+      "value": 0.04036994057038366,
+      "ci95": [
+        0.030479595231619232,
+        0.05263138098144868
+      ]
+    },
+    "eng_precision": {
+      "value": 0.9386503067484663,
+      "ci95": [
+        0.9180434508146282,
+        0.9586151089424586
+      ]
+    },
+    "eng_recall": {
+      "value": 0.91931330472103,
+      "ci95": [
+        0.8901569651789335,
+        0.9458708708708709
+      ]
+    },
+    "term_precision": {
+      "value": 0.9930555555555556,
+      "ci95": [
+        0.9828756099711917,
+        1.0
+      ]
+    },
+    "term_recall": {
+      "value": 0.8666666666666667,
+      "ci95": [
+        0.8053669125301791,
+        0.9287928201428757
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.351000351000351,
+      "ci95": [
+        0.0,
+        0.8312863362738675
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.08504672897196262,
+      "ci95": [
+        0.06749174967358351,
+        0.10673561495526361
+      ]
+    }
+  }
+}

@@ -6,3 +6,5 @@ jiwer>=4.0
 wordfreq>=3.1
 # CTC arm (Metro-ASR Small; pulls torch, torchaudio, sentencepiece)
 metro-asr==0.3.1
+# pyctcdecode is NOT listed here: its metadata pins numpy<2 and would downgrade numpy.
+# Install it separately:  pip install pygtrie && pip install --no-deps pyctcdecode==0.5.0
