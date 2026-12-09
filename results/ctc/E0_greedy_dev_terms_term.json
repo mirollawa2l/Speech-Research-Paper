@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 246,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon/terms_rare_v1.txt",
+    "hyps": "outputs/metro_dev_terms/utterances.tsv",
+    "hyp_col": "hyp_greedy_raw",
+    "lists_file": "lists/dev_terms_v1/E3.json"
+  },
+  "totals": {
+    "ref_words": 5698,
+    "word_errors": 488,
+    "ref_chars": 28437,
+    "char_errors": 1178,
+    "eng_ref": 1165,
+    "eng_hyp": 1138,
+    "eng_tp": 1063,
+    "term_ref": 330,
+    "term_hyp": 285,
+    "term_tp": 283,
+    "term_fi": 2,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 5350,
+    "nonterm_errors": 468
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.08564408564408564,
+      "ci95": [
+        0.06828564784554651,
+        0.10623316565244162
+      ]
+    },
+    "cer": {
+      "value": 0.041424904174139326,
+      "ci95": [
+        0.03144696530510785,
+        0.05378170482232325
+      ]
+    },
+    "eng_precision": {
+      "value": 0.9340949033391915,
+      "ci95": [
+        0.911725327366866,
+        0.9555576984892318
+      ]
+    },
+    "eng_recall": {
+      "value": 0.9124463519313305,
+      "ci95": [
+        0.8807591324200913,
+        0.9410805407179732
+      ]
+    },
+    "term_precision": {
+      "value": 0.9929824561403509,
+      "ci95": [
+        0.9827571292208567,
+        1.0
+      ]
+    },
+    "term_recall": {
+      "value": 0.8575757575757575,
+      "ci95": [
+        0.791530043638805,
+        0.9207374696169642
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.351000351000351,
+      "ci95": [
+        0.0,
+        0.8312863362738675
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.08747663551401869,
+      "ci95": [
+        0.06962232154377486,
+        0.10908960435870907
+      ]
+    }
+  }
+}

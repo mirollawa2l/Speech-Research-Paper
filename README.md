@@ -53,10 +53,14 @@ Speech-Research-Paper/
 ├── README.md                 this file
 ├── requirements.txt          shared Python dependencies
 ├── manifests/                utterance selections shared by BOTH arms (IDs + raw refs)
-│   └── dev200_seed42.tsv
+│   ├── dev200_seed42.tsv     random dev sample (general accuracy)
+│   └── dev_terms_v1.tsv      term-rich dev set: MAIN set for E0–E5
+├── lists/                    context lists shared by BOTH arms
+│   └── dev_terms_v1/         E1.json, E2.json, E3.json, lists_info.json
 ├── dataset/                  Person 3
 │   ├── README.md             dataset documentation
-│   └── make_manifest.py      the ONLY way to select utterances / cut clips
+│   ├── make_manifest.py      the ONLY way to select utterances / cut clips
+│   └── make_dev_terms.py     builds manifests/dev_terms_v1.tsv
 ├── evaluation/               Person 4 (shared: change only by agreement)
 │   ├── normalize.py          text normalisation, policy arzen_v1.2 (provisional)
 │   ├── metrics.py            all metrics + bootstrap CIs (score / compare)
@@ -64,7 +68,8 @@ Speech-Research-Paper/
 ├── lexicon/                  shared evaluation term list (train only)
 │   ├── build_lexicon.py
 │   ├── terms_rare_v1.txt     the frozen lexicon (603 terms)
-│   └── candidates_train.tsv  every candidate with counts and why it was kept or dropped
+│   ├── candidates_train.tsv  every candidate with counts and why it was kept or dropped
+│   └── make_context_lists.py builds lists/<set>/E1–E3.json
 ├── ctc/                      Person 1
 │   ├── dump_metro_logits.py  run Metro once, save log-probs + greedy output
 │   └── check_step1.py        saved-logit check + quick E0 WER/CER
@@ -153,13 +158,13 @@ If you use a context list, also save it as JSON: `{"utt_id": ["term", ...], ...}
 # one system, CIs by recording (13 dev recordings -> wide CIs, but honest)
 python evaluation/metrics.py score --refs manifests/dev200_seed42.tsv \
     --hyps ../outputs/whisper_dev200/E1.tsv --hyp-col hyp_raw \
-    --terms lexicon/terms_rare_v1.txt --lists ../outputs/lists/E1.json \
+    --terms lexicon/terms_rare_v1.txt --lists lists/dev_terms_v1/E1.json \
     --cluster rec_id --out ../outputs/whisper_dev200/E1_scores
 
 # paired difference, B minus A (e.g. E2 vs E0)
 python evaluation/metrics.py compare --refs manifests/dev200_seed42.tsv \
     --a ../outputs/x/E0.tsv --b ../outputs/x/E2.tsv \
-    --terms lexicon/terms_rare_v1.txt --lists-b ../outputs/lists/E2.json --cluster rec_id
+    --terms lexicon/terms_rare_v1.txt --lists-b lists/dev_terms_v1/E2.json --cluster rec_id
 ```
 
 `score` writes `<out>.json` (counts, metrics and CIs) and `<out>_utts.tsv` (per-utterance normalised text and counts, for error analysis). Copy the **JSON** into `results/<arm>/` and commit it. The per-utterance TSVs stay in `outputs/`.
@@ -199,7 +204,27 @@ Transcription tags are excluded. Rare names are included, because rare words are
 - `terms_rare_v1.txt` has **603 terms** (554 single words, 49 compounds) with 1,596 occurrences in train. **Frozen:** don't edit it by hand; change the rule in `build_lexicon.py` and create a new version.
 - `candidates_train.tsv` lists all 1,515 candidates and why each was kept or dropped.
 - Known quirk: `wordfreq` estimates a phrase's frequency from its words. So `software development` (4.66) is dropped while `image processing` (4.34) is kept.
-- **Low density in dev200:** only 45 term occurrences in 30 of the 200 utterances. That is too few for tight CIs. A term-rich dev subset (`dev_terms`, all dev utterances containing a lexicon term) is planned.
+- **Low density in dev200:** only 45 term occurrences in 30 of the 200 utterances, too few for tight CIs. That is why `dev_terms` exists (below).
+
+## Evaluation sets and context lists
+
+**`manifests/dev_terms_v1.tsv`: the main set for E0–E5 (both arms).** It has 492 dev utterances (68.8 min) from all 13 dev recordings:
+- **`group=term`**: all 246 dev utterances whose reference contains a lexicon term. They hold 330 term occurrences (117 distinct terms).
+- **`group=control`**: 246 random term-free dev utterances (seed 42). These measure false insertions where no term was spoken.
+
+Dev references were used here only to *find* utterances, after the lexicon was frozen. Score each group separately as well as together (filter the manifest by `group`).
+
+**`lists/dev_terms_v1/`: the context list for every utterance and condition.** Use these files as they are, in both arms:
+
+| File | Content | Size |
+|---|---|---|
+| `E1.json` | the full lexicon, identical for every utterance | 603 terms |
+| `E2.json` | oracle: the lexicon terms in that utterance's reference; empty for control (E2 = E0 there) | 1–3 terms |
+| `E3.json` | as many terms as E2, none sharing a word with the reference; control utterances get a size drawn from the term group | 1–3 terms |
+
+E0 = no list. Terms are in normalised form and sorted. E3 is seeded per utterance (`42-<utt_id>`).
+
+Whisper note: 603 terms will not fit a prompt budget. Person 2 must document how E1 is truncated or ordered for Whisper, and that is part of the E1 result.
 
 Changing normalisation changes everyone's numbers. Agree on it as a team, bump `POLICY_VERSION`, run `python evaluation/test_metrics.py`, and re-score both arms.
 
@@ -215,8 +240,9 @@ Changing normalisation changes everyone's numbers. Agree on it as a team, bump `
 | Metrics + bootstrap | done; 7 hand-worked tests pass (code check, not ASR results) |
 | CTC E0 (Metro greedy, dev200) | done (v1.2): WER 8.79% [6.62, 11.72], CER 4.57% [3.16, 6.49], term recall 84.4% [67.5, 97.4] on only 45 term occurrences; CIs by recording → `results/ctc/E0_greedy_dev200.json` |
 | Term lexicon (train only) | done: `lexicon/terms_rare_v1.txt`, 603 rare English terms |
-| `dev_terms` subset and E1–E3 context lists | **next** |
-| CTC hotword decoding on real Metro logits | not started (BPE ↔ whole-word mapping untested) |
+| `dev_terms` set and E1–E3 lists | done: `manifests/dev_terms_v1.tsv`, `lists/dev_terms_v1/` |
+| CTC E0 on dev_terms | done: WER 8.89% [7.12, 10.90]; term recall 85.8% [79.2, 92.1] on 330 occurrences; term precision 99.3%; 2 false insertions (0.20 per 1k words) → `results/ctc/E0_greedy_dev_terms_*.json` |
+| CTC hotword decoding on real Metro logits (E1–E3) | **next** (BPE ↔ whole-word mapping untested) |
 | Whisper dev200 runs | to redo (earlier runs looped, WER unreliable) |
 | Test-split run | locked |
 

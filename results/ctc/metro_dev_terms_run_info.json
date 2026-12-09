@@ -1,0 +1,17 @@
+{
+  "model": "mohammedaly22/Metro-ASR-Small",
+  "revision": "7eec4c6006b36ee014901f67d7caab7e16bad6dd",
+  "manifest": "manifests/dev_terms_v1.tsv",
+  "n_utts": 492,
+  "total_audio_s": 4125.42,
+  "logits": "logits/{utt_id}.npy, float16 (frames, vocab) natural-log softmax, 25 frames/s",
+  "vocab_size": 5000,
+  "blank_id": 0,
+  "id_mapping": "model id = SentencePiece id + 3; 0 blank, 1 unk, 2 pad",
+  "greedy": "argmax per frame, collapse repeats, drop blank (MetroASR.decode_greedy)",
+  "preprocessing": "Metro LogMelFeatureExtractor: n_fft 512, win 400, hop 160, 80 slaney mels, log(clamp 1e-10), per-utterance mean/std normalisation; batch size 1",
+  "device": "cuda",
+  "torch": "2.4.1+cu121",
+  "python": "3.12.6",
+  "runtime_s": 129.6
+}

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon/terms_rare_v1.txt",
+    "hyps": "outputs/metro_dev_terms/utterances.tsv",
+    "hyp_col": "hyp_greedy_raw",
+    "lists_file": "lists/dev_terms_v1/E3.json"
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 869,
+    "ref_chars": 48088,
+    "char_errors": 2102,
+    "eng_ref": 1661,
+    "eng_hyp": 1627,
+    "eng_tp": 1520,
+    "term_ref": 330,
+    "term_hyp": 285,
+    "term_tp": 283,
+    "term_fi": 2,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 849
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.0889002557544757,
+      "ci95": [
+        0.07123770886580005,
+        0.10896534646284521
+      ]
+    },
+    "cer": {
+      "value": 0.04371152886374979,
+      "ci95": [
+        0.03347342513785103,
+        0.05493347236860162
+      ]
+    },
+    "eng_precision": {
+      "value": 0.9342347879532883,
+      "ci95": [
+        0.9126009243301128,
+        0.9547880285265606
+      ]
+    },
+    "eng_recall": {
+      "value": 0.9151113786875377,
+      "ci95": [
+        0.8855037326240472,
+        0.9419398137282153
+      ]
+    },
+    "term_precision": {
+      "value": 0.9929824561403509,
+      "ci95": [
+        0.9827571292208567,
+        1.0
+      ]
+    },
+    "term_recall": {
+      "value": 0.8575757575757575,
+      "ci95": [
+        0.791530043638805,
+        0.9207374696169642
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.20460358056265984,
+      "ci95": [
+        0.0,
+        0.5073131862486062
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.09006046462289169,
+      "ci95": [
+        0.07202541156304769,
+        0.11043557336197045
+      ]
+    }
+  }
+}

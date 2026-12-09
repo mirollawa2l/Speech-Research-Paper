@@ -1,0 +1,28 @@
+{
+  "manifest": "manifests/dev_terms_v1.tsv",
+  "terms": "lexicon/terms_rare_v1.txt",
+  "n_lexicon_terms": 603,
+  "normalisation": "arzen_v1.2-provisional",
+  "seed": 42,
+  "n_utts": 492,
+  "E1": {
+    "size": 603
+  },
+  "E2": {
+    "total_terms": 296,
+    "size_counts": {
+      "0": 246,
+      "1": 206,
+      "2": 30,
+      "3": 10
+    }
+  },
+  "E3": {
+    "total_terms": 581,
+    "size_counts": {
+      "1": 420,
+      "2": 55,
+      "3": 17
+    }
+  }
+}
