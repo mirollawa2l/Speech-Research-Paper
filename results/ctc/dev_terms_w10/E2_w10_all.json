@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon/terms_rare_v1.txt",
+    "hyps": "outputs/metro_dev_terms/hyps/E2_w10.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": "lists/dev_terms_v1/E2.json"
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 805,
+    "ref_chars": 48088,
+    "char_errors": 1938,
+    "eng_ref": 1661,
+    "eng_hyp": 1638,
+    "eng_tp": 1567,
+    "term_ref": 330,
+    "term_hyp": 323,
+    "term_tp": 321,
+    "term_fi": 2,
+    "list_ref": 330,
+    "list_hyp": 323,
+    "list_fi": 2,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 800
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.08235294117647059,
+      "ci95": [
+        0.06653893368259296,
+        0.09986888144352588
+      ]
+    },
+    "cer": {
+      "value": 0.04030111462319082,
+      "ci95": [
+        0.03124307063889387,
+        0.050590697433571405
+      ]
+    },
+    "eng_precision": {
+      "value": 0.9566544566544567,
+      "ci95": [
+        0.9419906008095214,
+        0.9693962232440066
+      ]
+    },
+    "eng_recall": {
+      "value": 0.9434075857916917,
+      "ci95": [
+        0.9224954774224976,
+        0.9624483267716535
+      ]
+    },
+    "term_precision": {
+      "value": 0.9938080495356038,
+      "ci95": [
+        0.9844224591121495,
+        1.0
+      ]
+    },
+    "term_recall": {
+      "value": 0.9727272727272728,
+      "ci95": [
+        0.9488580575391375,
+        0.9939393939393939
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.20460358056265984,
+      "ci95": [
+        0.0,
+        0.5118807543531018
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.20460358056265984,
+      "ci95": [
+        0.0,
+        0.5118807543531018
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.0848626286199215,
+      "ci95": [
+        0.0684532080999178,
+        0.10290612889507726
+      ]
+    }
+  }
+}

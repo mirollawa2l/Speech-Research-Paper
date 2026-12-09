@@ -71,8 +71,10 @@ Speech-Research-Paper/
 │   ├── candidates_train.tsv  every candidate with counts and why it was kept or dropped
 │   └── make_context_lists.py builds lists/<set>/E1–E3.json
 ├── ctc/                      Person 1
+│   ├── README.md             CTC setup, E0–E3 results, observations
 │   ├── dump_metro_logits.py  run Metro once, save log-probs + greedy output
-│   └── check_step1.py        saved-logit check + quick E0 WER/CER
+│   ├── check_step1.py        saved-logit check + quick E0 WER/CER
+│   └── decode_hotwords.py    beam search + hotwords from saved log-probs (CPU)
 ├── whisper/                  Person 2
 │   └── README.md
 ├── results/                  small summary files only (JSON / tables), per arm
@@ -108,6 +110,8 @@ Python 3.12 was used. From the repo folder:
 ```bash
 pip install -r requirements.txt
 ```
+
+For the CTC hotword decoder also run `pip install pygtrie && pip install --no-deps pyctcdecode==0.5.0`. The `--no-deps` stops it from downgrading numpy.
 
 Whisper needs its own extra packages (see `whisper/README.md`).
 
@@ -242,7 +246,9 @@ Changing normalisation changes everyone's numbers. Agree on it as a team, bump `
 | Term lexicon (train only) | done: `lexicon/terms_rare_v1.txt`, 603 rare English terms |
 | `dev_terms` set and E1–E3 lists | done: `manifests/dev_terms_v1.tsv`, `lists/dev_terms_v1/` |
 | CTC E0 on dev_terms | done: WER 8.89% [7.12, 10.90]; term recall 85.8% [79.2, 92.1] on 330 occurrences; term precision 99.3%; 2 false insertions (0.20 per 1k words) → `results/ctc/E0_greedy_dev_terms_*.json` |
-| CTC hotword decoding on real Metro logits (E1–E3) | **next** (BPE ↔ whole-word mapping untested) |
+| CTC hotword decoding on real Metro logits | done: works with Metro's BPE labels (pyctcdecode, no LM); see `ctc/README.md` |
+| CTC E0–E3 on dev_terms (weight 10) | done: E2 recall 86.7→97.3%, WER 8.68→8.24%; E1 same recall but 17 false insertions (vs 2); E3 changed nothing → `results/ctc/dev_terms_w10/` |
+| CTC E4 (size × relevance), E5 (weight sweep) | next |
 | Whisper dev200 runs | to redo (earlier runs looped, WER unreliable) |
 | Test-split run | locked |
 
