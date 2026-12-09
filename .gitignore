@@ -1,2 +1,25 @@
+# Personal assistant notes
 CLAUDE.md
+
+# Python
 __pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Large / derived data: never commit
+outputs/
+models/
+processed/
+*.wav
+*.WAV
+*.npy
+*.npz
+*.pt
+*.bin
+*.onnx
+*.zip
+
+# Secrets
+.env

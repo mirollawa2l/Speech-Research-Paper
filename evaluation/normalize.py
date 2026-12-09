@@ -1,7 +1,8 @@
 """
 PROPOSED shared normalization for ArzEn Arabic-English ASR scoring.
 
-Policy name: arzen_v1   (status: PROVISIONAL until the asterisk audit is done)
+Policy name: arzen_v1.1   (status: PROVISIONAL until the asterisk audit is done)
+v1.1 (2026-12-09): "+" now splits by default (was join); see NormConfig.plus.
 
 Principles
 ----------
@@ -29,7 +30,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from typing import Iterable
 
-POLICY_VERSION = "arzen_v1-provisional"
+POLICY_VERSION = "arzen_v1.1-provisional"  # v1.1: plus default join -> split
 
 
 @dataclass(frozen=True)
@@ -39,7 +40,9 @@ class NormConfig:
     # Any OTHER bracketed tag is kept as a token "[tag]" (never silently dropped).
     drop_tags: frozenset = frozenset({"HES", "LAUGHTER", "HUM"})
     asterisk: str = "strip"      # "strip": delete the '*' char, keep the word | "keep"
-    plus: str = "join"           # "join": ال+meeting -> المeeting | "split" | "keep"
+    # "split" (default since v1.1): ال+meeting -> ال meeting, matching how Metro writes it
+    # and keeping the English term a separate word | "join": -> المeeting | "keep"
+    plus: str = "split"
     alef: bool = True            # أ إ آ ٱ -> ا
     ya: bool = True              # ى -> ي
     ta_marbuta: bool = True      # ة -> ه
@@ -52,7 +55,7 @@ class NormConfig:
 ARZEN_V1 = NormConfig()
 # Sensitivity profiles: report these as secondary analyses, not as the headline.
 ARZEN_LIGHT = replace(ARZEN_V1, name="arzen_light", ya=False, ta_marbuta=False)
-ARZEN_SPLIT_CLITICS = replace(ARZEN_V1, name="arzen_split_clitics", plus="split")
+ARZEN_JOIN_CLITICS = replace(ARZEN_V1, name="arzen_join_clitics", plus="join")
 ARZEN_KEEP_TAGS = replace(ARZEN_V1, name="arzen_keep_tags", drop_tags=frozenset())
 ARZEN_COLLAPSE = replace(ARZEN_V1, name="arzen_collapse_repeats", collapse_repeats=True)
 

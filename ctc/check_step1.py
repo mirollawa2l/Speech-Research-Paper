@@ -4,7 +4,7 @@ Step 1 check for a dump_metro_logits.py output folder.
 1. Re-decodes greedy CTC from the SAVED log-probs and checks it matches the
    transcript produced live from the model (tests the stored dtype).
 2. Corpus WER / CER of the greedy (E0) transcripts, with references and
-   hypotheses both passed through common_normalize_proposed.normalize
+   hypotheses both passed through evaluation/normalize.py normalize()
    (ARZEN_V1), plus raw (unnormalised) numbers for comparison.
 
 This is a sanity check, not the final metrics script (no term metrics or CIs).
@@ -21,8 +21,8 @@ from pathlib import Path
 import jiwer
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common_normalize_proposed import ARZEN_V1, POLICY_VERSION, normalize  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
+from normalize import ARZEN_V1, POLICY_VERSION, normalize  # noqa: E402
 
 
 def greedy_ids(lp: np.ndarray, blank: int = 0) -> list[int]:
