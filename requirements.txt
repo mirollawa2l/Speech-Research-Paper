@@ -1,0 +1,7 @@
+# Shared (dataset + evaluation)
+numpy>=2.0
+soundfile>=0.12
+rapidfuzz>=3.0
+jiwer>=4.0
+# CTC arm (Metro-ASR Small; pulls torch, torchaudio, sentencepiece)
+metro-asr==0.3.1

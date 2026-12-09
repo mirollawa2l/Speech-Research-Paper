@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.1-provisional",
+    "n_utts": 200,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 0,
+    "terms_file": null,
+    "hyps": "outputs/metro_dev200/utterances.tsv",
+    "hyp_col": "hyp_greedy_raw",
+    "lists_file": null
+  },
+  "totals": {
+    "ref_words": 3942,
+    "word_errors": 380,
+    "ref_chars": 19074,
+    "char_errors": 888,
+    "eng_ref": 449,
+    "eng_hyp": 458,
+    "eng_tp": 392,
+    "term_ref": 0,
+    "term_hyp": 0,
+    "term_tp": 0,
+    "term_fi": 0,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 3942,
+    "nonterm_errors": 380
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.09639776763064434,
+      "ci95": [
+        0.07462660454682075,
+        0.12671590672641683
+      ]
+    },
+    "cer": {
+      "value": 0.04655552060396351,
+      "ci95": [
+        0.032546344307739054,
+        0.06574706247786043
+      ]
+    },
+    "eng_precision": {
+      "value": 0.8558951965065502,
+      "ci95": [
+        0.8221692841176134,
+        0.892783312577833
+      ]
+    },
+    "eng_recall": {
+      "value": 0.8730512249443207,
+      "ci95": [
+        0.8359967851099831,
+        0.9174102030192608
+      ]
+    },
+    "term_precision": {
+      "value": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    },
+    "term_recall": {
+      "value": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.09639776763064434,
+      "ci95": [
+        0.07462660454682075,
+        0.12671590672641683
+      ]
+    }
+  }
+}
