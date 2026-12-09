@@ -1,8 +1,12 @@
 """
 PROPOSED shared normalization for ArzEn Arabic-English ASR scoring.
 
-Policy name: arzen_v1.1   (status: PROVISIONAL until the asterisk audit is done)
+Policy name: arzen_v1.2   (status: PROVISIONAL until the team confirms v1.2)
 v1.1 (2026-12-09): "+" now splits by default (was join); see NormConfig.plus.
+v1.2 (2026-12-10): "*" now splits by default (was strip). Asterisk audit on TRAIN:
+    297 "*" tokens, all join the words of an English compound noun phrase
+    (ال+bachelor*project, ال+dream*job, ال+R*and*D). Metro writes these with
+    spaces (ال bachelor project), so stripping "*" made them unmatchable.
 
 Principles
 ----------
@@ -30,7 +34,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from typing import Iterable
 
-POLICY_VERSION = "arzen_v1.1-provisional"  # v1.1: plus default join -> split
+POLICY_VERSION = "arzen_v1.2-provisional"  # v1.1: "+" join -> split; v1.2: "*" strip -> split
 
 
 @dataclass(frozen=True)
@@ -39,7 +43,9 @@ class NormConfig:
     # Non-lexical event tags that are removed. Matching is case-insensitive.
     # Any OTHER bracketed tag is kept as a token "[tag]" (never silently dropped).
     drop_tags: frozenset = frozenset({"HES", "LAUGHTER", "HUM"})
-    asterisk: str = "strip"      # "strip": delete the '*' char, keep the word | "keep"
+    # "split" (default since v1.2): bachelor*project -> bachelor project
+    # "strip": -> bachelorproject | "keep": leave the '*'
+    asterisk: str = "split"
     # "split" (default since v1.1): ال+meeting -> ال meeting, matching how Metro writes it
     # and keeping the English term a separate word | "join": -> المeeting | "keep"
     plus: str = "split"
@@ -56,6 +62,7 @@ ARZEN_V1 = NormConfig()
 # Sensitivity profiles: report these as secondary analyses, not as the headline.
 ARZEN_LIGHT = replace(ARZEN_V1, name="arzen_light", ya=False, ta_marbuta=False)
 ARZEN_JOIN_CLITICS = replace(ARZEN_V1, name="arzen_join_clitics", plus="join")
+ARZEN_STRIP_ASTERISK = replace(ARZEN_V1, name="arzen_strip_asterisk", asterisk="strip")
 ARZEN_KEEP_TAGS = replace(ARZEN_V1, name="arzen_keep_tags", drop_tags=frozenset())
 ARZEN_COLLAPSE = replace(ARZEN_V1, name="arzen_collapse_repeats", collapse_repeats=True)
 
@@ -115,6 +122,8 @@ def _normalize_segment(s: str, cfg: NormConfig) -> str:
     # 4. markers (before punctuation removal, so they are still visible)
     if cfg.asterisk == "strip":
         s = s.replace("*", "")
+    elif cfg.asterisk == "split":
+        s = s.replace("*", " ")
     if cfg.plus == "join":
         s = _PLUS_RE.sub("", s)
     elif cfg.plus == "split":

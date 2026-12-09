@@ -1,76 +1,76 @@
 {
   "meta": {
-    "normalisation": "arzen_v1.1-provisional",
+    "normalisation": "arzen_v1.2-provisional",
     "n_utts": 200,
     "n_units": 13,
     "unit": "rec_id",
     "n_boot": 1000,
     "seed": 0,
-    "n_eval_terms": 0,
-    "terms_file": null,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon/terms_rare_v1.txt",
     "hyps": "outputs/metro_dev200/utterances.tsv",
     "hyp_col": "hyp_greedy_raw",
     "lists_file": null
   },
   "totals": {
-    "ref_words": 3942,
-    "word_errors": 380,
-    "ref_chars": 19074,
-    "char_errors": 888,
-    "eng_ref": 449,
+    "ref_words": 3961,
+    "word_errors": 348,
+    "ref_chars": 19093,
+    "char_errors": 872,
+    "eng_ref": 468,
     "eng_hyp": 458,
-    "eng_tp": 392,
-    "term_ref": 0,
-    "term_hyp": 0,
-    "term_tp": 0,
+    "eng_tp": 426,
+    "term_ref": 45,
+    "term_hyp": 38,
+    "term_tp": 38,
     "term_fi": 0,
     "list_ref": 0,
     "list_hyp": 0,
     "list_fi": 0,
-    "nonterm_ref_words": 3942,
-    "nonterm_errors": 380
+    "nonterm_ref_words": 3911,
+    "nonterm_errors": 342
   },
   "metrics": {
     "wer": {
-      "value": 0.09639776763064434,
+      "value": 0.0878566018682151,
       "ci95": [
-        0.07462660454682075,
-        0.12671590672641683
+        0.06617554157457314,
+        0.11722061591146843
       ]
     },
     "cer": {
-      "value": 0.04655552060396351,
+      "value": 0.045671188393652126,
       "ci95": [
-        0.032546344307739054,
-        0.06574706247786043
+        0.03158099568064626,
+        0.06489470505689347
       ]
     },
     "eng_precision": {
-      "value": 0.8558951965065502,
+      "value": 0.9301310043668122,
       "ci95": [
-        0.8221692841176134,
-        0.892783312577833
+        0.9051700350156048,
+        0.9556799327677746
       ]
     },
     "eng_recall": {
-      "value": 0.8730512249443207,
+      "value": 0.9102564102564102,
       "ci95": [
-        0.8359967851099831,
-        0.9174102030192608
+        0.8740270794049864,
+        0.9521163918182461
       ]
     },
     "term_precision": {
-      "value": NaN,
+      "value": 1.0,
       "ci95": [
-        NaN,
-        NaN
+        1.0,
+        1.0
       ]
     },
     "term_recall": {
-      "value": NaN,
+      "value": 0.8444444444444444,
       "ci95": [
-        NaN,
-        NaN
+        0.6749854651162791,
+        0.9736842105263158
       ]
     },
     "term_fi_per_1k": {
@@ -88,10 +88,10 @@
       ]
     },
     "nonterm_wer": {
-      "value": 0.09639776763064434,
+      "value": 0.08744566607005881,
       "ci95": [
-        0.07462660454682075,
-        0.12671590672641683
+        0.06592026127961015,
+        0.11669076296344509
       ]
     }
   }

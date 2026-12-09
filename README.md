@@ -58,9 +58,13 @@ Speech-Research-Paper/
 │   ├── README.md             dataset documentation
 │   └── make_manifest.py      the ONLY way to select utterances / cut clips
 ├── evaluation/               Person 4 (shared: change only by agreement)
-│   ├── normalize.py          text normalisation, policy arzen_v1.1 (provisional)
+│   ├── normalize.py          text normalisation, policy arzen_v1.2 (provisional)
 │   ├── metrics.py            all metrics + bootstrap CIs (score / compare)
 │   └── test_metrics.py       hand-worked tests: run after ANY change
+├── lexicon/                  shared evaluation term list (train only)
+│   ├── build_lexicon.py
+│   ├── terms_rare_v1.txt     the frozen lexicon (603 terms)
+│   └── candidates_train.tsv  every candidate with counts and why it was kept or dropped
 ├── ctc/                      Person 1
 │   ├── dump_metro_logits.py  run Metro once, save log-probs + greedy output
 │   └── check_step1.py        saved-logit check + quick E0 WER/CER
@@ -123,7 +127,7 @@ python dataset/make_manifest.py --corpus ../ArzEn_SpeechCorpus_1.0 \
 `manifests/dev200_seed42.tsv` is **already committed**. Use it as-is, so both arms use the same 200 dev utterances:
 - 0.5–30 s each, 27.3 min in total
 - 13 recordings
-- 3,942 reference words after normalisation
+- 3,961 reference words after normalisation (v1.2)
 
 Important ArzEn details (already handled by the script):
 
@@ -149,13 +153,13 @@ If you use a context list, also save it as JSON: `{"utt_id": ["term", ...], ...}
 # one system, CIs by recording (13 dev recordings -> wide CIs, but honest)
 python evaluation/metrics.py score --refs manifests/dev200_seed42.tsv \
     --hyps ../outputs/whisper_dev200/E1.tsv --hyp-col hyp_raw \
-    --terms lexicon/terms.txt --lists ../outputs/lists/E1.json \
+    --terms lexicon/terms_rare_v1.txt --lists ../outputs/lists/E1.json \
     --cluster rec_id --out ../outputs/whisper_dev200/E1_scores
 
 # paired difference, B minus A (e.g. E2 vs E0)
 python evaluation/metrics.py compare --refs manifests/dev200_seed42.tsv \
     --a ../outputs/x/E0.tsv --b ../outputs/x/E2.tsv \
-    --terms lexicon/terms.txt --lists-b ../outputs/lists/E2.json --cluster rec_id
+    --terms lexicon/terms_rare_v1.txt --lists-b ../outputs/lists/E2.json --cluster rec_id
 ```
 
 `score` writes `<out>.json` (counts, metrics and CIs) and `<out>_utts.tsv` (per-utterance normalised text and counts, for error analysis). Copy the **JSON** into `results/<arm>/` and commit it. The per-utterance TSVs stay in `outputs/`.
@@ -174,11 +178,28 @@ How the metrics are defined (see the header of `evaluation/metrics.py`):
 
 ## Text normalisation (`evaluation/normalize.py`)
 
-Policy **`arzen_v1.1`, provisional** until the asterisk (`*`) audit is done. It is applied identically to references and hypotheses:
+Policy **`arzen_v1.2`, provisional** until the team confirms it. It is applied identically to references and hypotheses:
 
-NFKC, removal of invisible characters → Arabic-Indic digits to ASCII → `[HES]`, `[LAUGHTER]`, `[HUM]` dropped (other tags kept as `[tag]`) → `*` deleted (word kept) → **`+` splits** (`ال+vacations` → `ال vacations`) → diacritics and tatweel removed → alef / ya unified, ta marbuta → ha → Latin lowercased → punctuation → space.
+NFKC, removal of invisible characters → Arabic-Indic digits to ASCII → `[HES]`, `[LAUGHTER]`, `[HUM]` dropped (other tags kept as `[tag]`) → **`*` splits** (`bachelor*project` → `bachelor project`) → **`+` splits** (`ال+vacations` → `ال vacations`) → diacritics and tatweel removed → alef / ya unified, ta marbuta → ha → Latin lowercased → punctuation → space.
 
 **Why `+` splits (decided 2026-12-09):** Metro writes the article apart from the English word (`ال vacations`). With the old *join* rule the reference became `الvacations`, so every case counted as an error and the English term was no longer a separate word for term matching. On Metro E0 dev200, WER was 14.8% with *join* vs 9.6% with *split*. The old rule is kept as the sensitivity profile `ARZEN_JOIN_CLITICS`.
+
+**Why `*` splits (decided 2026-12-10):** in train, all 297 `*` marks join the words of an English compound (`ال+dream*job`, `ال+R*and*D`). Metro writes these with spaces (`ال dream job`), so deleting `*` (the old rule) made them unmatchable. Metro E0 WER on dev200 went from 9.64% to 8.79%. The old rule is kept as `ARZEN_STRIP_ASTERISK`.
+
+---
+
+## Term lexicon (`lexicon/`)
+
+**Definition (agreed 2026-12-10): rare English terms.** A term is an English token, or an English compound the annotators marked with `*`, that:
+- occurs in the **train** transcripts, and
+- is rare in general English: `wordfreq` zipf < 4.5, i.e. fewer than about 32 occurrences per million words.
+
+Transcription tags are excluded. Rare names are included, because rare words are exactly what ASR gets wrong. No dev or test text is read.
+
+- `terms_rare_v1.txt` has **603 terms** (554 single words, 49 compounds) with 1,596 occurrences in train. **Frozen:** don't edit it by hand; change the rule in `build_lexicon.py` and create a new version.
+- `candidates_train.tsv` lists all 1,515 candidates and why each was kept or dropped.
+- Known quirk: `wordfreq` estimates a phrase's frequency from its words. So `software development` (4.66) is dropped while `image processing` (4.34) is kept.
+- **Low density in dev200:** only 45 term occurrences in 30 of the 200 utterances. That is too few for tight CIs. A term-rich dev subset (`dev_terms`, all dev utterances containing a lexicon term) is planned.
 
 Changing normalisation changes everyone's numbers. Agree on it as a team, bump `POLICY_VERSION`, run `python evaluation/test_metrics.py`, and re-score both arms.
 
@@ -190,10 +211,11 @@ Changing normalisation changes everyone's numbers. Agree on it as a team, bump `
 |---|---|
 | Dataset splits verified (3,344 / 1,402 / 1,470) | done |
 | Shared dev200 manifest (seed 42) | done: `manifests/dev200_seed42.tsv` |
-| Normalisation | v1.1 provisional; `*` audit pending |
+| Normalisation | v1.2 provisional (`+` and `*` split); `*` audit done on train |
 | Metrics + bootstrap | done; 7 hand-worked tests pass (code check, not ASR results) |
-| CTC E0 (Metro greedy, dev200) | done: WER 9.64% [7.46, 12.67], CER 4.66% [3.25, 6.57], CIs by recording → `results/ctc/E0_greedy_dev200.json` |
-| Technical-term lexicon (train only) | **next**, needed for term metrics and E1–E3 |
+| CTC E0 (Metro greedy, dev200) | done (v1.2): WER 8.79% [6.62, 11.72], CER 4.57% [3.16, 6.49], term recall 84.4% [67.5, 97.4] on only 45 term occurrences; CIs by recording → `results/ctc/E0_greedy_dev200.json` |
+| Term lexicon (train only) | done: `lexicon/terms_rare_v1.txt`, 603 rare English terms |
+| `dev_terms` subset and E1–E3 context lists | **next** |
 | CTC hotword decoding on real Metro logits | not started (BPE ↔ whole-word mapping untested) |
 | Whisper dev200 runs | to redo (earlier runs looped, WER unreliable) |
 | Test-split run | locked |
