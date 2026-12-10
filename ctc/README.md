@@ -60,7 +60,7 @@ Files: `results/ctc/dev_terms_w10/` (`<cond>_{all,term,control}.json`, `<cond>_v
 ## Observations (dev, preliminary; test is still locked)
 
 1. **Relevant context helps (H1).** E2 recovers 35 of the 44 term occurrences E0 missed, and loses none (e.g. internship ×4, robot ×3, venice ×2, image processing, crossfit). Recall rises 86.7 → 97.3%, and Arabic (non-term) WER improves slightly but significantly.
-2. **The full lexicon gives the same recall but costs precision (H3/H5 relevant).** E1 matches E2's recall but inserts 15 more terms (17 vs 2). Most are short or sound like something actually said: `kg` ×2, `ai`, `tas`, `mic`, `bye`, `lectures` ×2, `acted`, `batman`. 4 of them happen in term-free utterances.
+2. **The full lexicon gives the same recall but costs precision (H3/H5 relevant).** E1 matches E2's recall but inserts 15 more terms (17 vs 2). Most are short or sound like something actually said: `kg` ×2, `ai` ×2, `lectures` ×2, `tas`, `mic`, `bye`, `acted`, `batman`, `assign`, `impress`. 4 of them happen in term-free utterances.
 3. **Random irrelevant lists do nothing at this weight (H2 not supported in this form).** E3 changed 0 of 492 outputs at weight 10 and 20. At weight 40 it changed 2 outputs, through partial-word bonuses (`cs two` → `ts two` with `tag` listed), but still inserted no listed term.
    - The mechanism works (E1/E2 change outputs). Randomly drawn terms just get almost no support from the audio.
    - So false insertions depend on **how much a listed term sounds like the speech**, not on irrelevance alone. A *confusable* irrelevant list (terms close in sound or spelling to what was said) would test H2 more strictly. That is a design question for the team.
