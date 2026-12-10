@@ -78,7 +78,7 @@ Speech-Research-Paper/
 ├── whisper/                  Person 2
 │   └── README.md
 ├── results/                  small summary files only (JSON / tables), per arm
-│   ├── ctc/
+│   ├── ctc/                  incl. HANDOVER.md (CTC results for Person 4)
 │   └── whisper/
 ├── paper/                    Person 4: drafts, figures, tables
 └── docs/                     proposal, dataset report, CTC report, progress slides
@@ -235,6 +235,8 @@ Changing normalisation changes everyone's numbers. Agree on it as a team, bump `
 ---
 
 ## Status (update as you go)
+
+CTC results for write-up: **`results/ctc/HANDOVER.md`** (Methods facts, tables, findings, caveats).
 
 | Item | Status |
 |---|---|
