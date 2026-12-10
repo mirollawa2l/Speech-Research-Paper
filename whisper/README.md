@@ -2,6 +2,19 @@
 
 Prompting experiments: a Whisper model receives a text prompt with an Arabic carrier sentence and a list of expected English terms. Whisper has no numeric bias strength, so E5 does not apply.
 
+## Model comparison (step before prompting)
+
+`Speech_Paper_corrected.ipynb` is the single, self-contained Colab notebook that compares five pretrained checkpoints (small, medium, large-v2, large-v3, large-v3-turbo):
+- **Data:** the unchanged 492-utterance `manifests/dev_terms_v1.tsv`.
+- **Decoding:** E0 only (no prompt), `language="ar"`, greedy decoding.
+- **Order:** a 52-utterance pilot with technical checks runs first, then the full run.
+- **Scoring:** the shared `evaluation/metrics.py`.
+- **Resume:** the notebook resumes after a disconnect.
+
+Open it in Colab with a T4 GPU and choose **Run all**. Instructions are in the notebook's first cell. Results go to `MyDrive/Speech/outputs/whisper_model_cmp_v1/`. Copy `results/scores/*.json` and `results/model_comparison.csv` from there into `results/whisper/model_cmp_v1/`.
+
+The previous version of this notebook (the large-v3 prompting pipeline, with its outputs) is preserved as `../Speech/Speech_Paper_results.ipynb`.
+
 ## What this folder should contain
 
 - Decoding script(s) for each condition (E0–E4)
