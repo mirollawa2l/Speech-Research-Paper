@@ -23,3 +23,8 @@ processed/
 
 # Secrets
 .env
+
+# Local virtual environments
+speech_env/
+*_env/
+env/
