@@ -1,7 +1,10 @@
 """
 PROPOSED shared normalization for ArzEn Arabic-English ASR scoring.
 
-Policy name: arzen_v1.2   (status: PROVISIONAL until the team confirms v1.2)
+Policy name: arzen_v1.3   (status: PROVISIONAL until the team confirms it)
+v1.3 (2026-12-20): a space is put between touching Arabic and Latin letters (الhobbies -> ال hobbies;
+    see NormConfig.script_split). References mark this with "+" and were already split, but some
+    models (Sirocco, Whisper) write one word, so correctly heard English words counted as missed.
 v1.1 (2026-12-09): "+" now splits by default (was join); see NormConfig.plus.
 v1.2 (2026-12-10): "*" now splits by default (was strip). Asterisk audit on TRAIN:
     297 "*" tokens, all join the words of an English compound noun phrase
@@ -14,7 +17,8 @@ Principles
 * Raw transcripts / raw predictions are never modified; normalized copies are
   saved separately.
 * Only orthographic noise is removed. No spelling correction, no
-  transliteration, no number-to-words conversion, no clitic splitting.
+  transliteration, no number-to-words conversion, no splitting of clitics
+  from Arabic words (only where the script changes, see v1.3).
 * Anything not understood is NOT silently deleted:
     - unknown [TAGS] are kept (as "[tag]") so they show up in error analysis,
     - asterisk and '+' handling are explicit, configurable modes.
@@ -34,7 +38,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from typing import Iterable
 
-POLICY_VERSION = "arzen_v1.2-provisional"  # v1.1: "+" join -> split; v1.2: "*" strip -> split
+POLICY_VERSION = "arzen_v1.3-provisional"  # v1.1: "+" split; v1.2: "*" split; v1.3: script split
 
 
 @dataclass(frozen=True)
@@ -49,6 +53,7 @@ class NormConfig:
     # "split" (default since v1.1): ال+meeting -> ال meeting, matching how Metro writes it
     # and keeping the English term a separate word | "join": -> المeeting | "keep"
     plus: str = "split"
+    script_split: bool = True    # الhobbies -> ال hobbies (v1.3; False = v1.2 behaviour)
     alef: bool = True            # أ إ آ ٱ -> ا
     ya: bool = True              # ى -> ي
     ta_marbuta: bool = True      # ة -> ه
@@ -61,7 +66,8 @@ class NormConfig:
 ARZEN_V1 = NormConfig()
 # Sensitivity profiles: report these as secondary analyses, not as the headline.
 ARZEN_LIGHT = replace(ARZEN_V1, name="arzen_light", ya=False, ta_marbuta=False)
-ARZEN_JOIN_CLITICS = replace(ARZEN_V1, name="arzen_join_clitics", plus="join")
+ARZEN_V1_2 = replace(ARZEN_V1, name="arzen_v1.2", script_split=False)  # the rule before 2026-12-20
+ARZEN_JOIN_CLITICS = replace(ARZEN_V1, name="arzen_join_clitics", plus="join", script_split=False)
 ARZEN_STRIP_ASTERISK = replace(ARZEN_V1, name="arzen_strip_asterisk", asterisk="strip")
 ARZEN_KEEP_TAGS = replace(ARZEN_V1, name="arzen_keep_tags", drop_tags=frozenset())
 ARZEN_COLLAPSE = replace(ARZEN_V1, name="arzen_collapse_repeats", collapse_repeats=True)
@@ -75,6 +81,8 @@ _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890
 _DIACRITICS = re.compile("[\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
 _TAG_RE = re.compile(r"\[([\w\- ]{1,40})\]", re.UNICODE)
 _PLUS_RE = re.compile(r"(?<=\S)\+(?=\S)")
+# Boundary between an Arabic and a Latin letter (applied after diacritics are removed)
+_SCRIPT_RE = re.compile(r"(?<=[\u0621-\u064a])(?=[A-Za-z])|(?<=[A-Za-z])(?=[\u0621-\u064a])")
 # Acronym dots between single letters: U.S.A. -> USA
 _ACRONYM_DOT = re.compile(r"(?<=\b[^\W\d_])\.(?=[^\W\d_]\b)")
 _APOS = str.maketrans({"\u2019": "'", "\u2018": "'", "`": "'", "\u00b4": "'", "\u02bc": "'"})
@@ -131,6 +139,8 @@ def _normalize_segment(s: str, cfg: NormConfig) -> str:
     # 5-6. Arabic orthography
     s = _DIACRITICS.sub("", s)
     s = s.translate(_PERSIAN).translate(_letters(cfg))
+    if cfg.script_split:
+        s = _SCRIPT_RE.sub(" ", s)
     # 7. case (Latin only; Arabic has no case)
     if cfg.lowercase:
         s = s.lower()

@@ -5,15 +5,14 @@ published ArzEn results (which use other text clean-up). Not a replacement for m
   python evaluation/wer_sensitivity.py --refs manifests/dev_full.tsv --hyps E0.tsv E1.tsv [--out x.json]
 
 Profiles (the same one is applied to references and hypotheses):
-  project      arzen_v1.2, the project default ("+" splits)
-  split_script project + a space between touching Arabic and Latin letters
+  project      arzen_v1.3, the project default ("+" and touching Arabic/Latin letters split)
+  v1.2         the rule before 2026-12-20: touching Arabic and Latin letters stay one word
   join         "+" joins the article to the English word, as in many raw transcripts
   minimal      join, no alef / ya / ta marbuta unification: case, diacritics, punctuation, tags only
 """
 import argparse
 import csv
 import json
-import re
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -21,13 +20,11 @@ from pathlib import Path
 from rapidfuzz.distance import Levenshtein
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from normalize import ARZEN_V1, normalize  # noqa: E402
+from normalize import ARZEN_JOIN_CLITICS as JOIN, ARZEN_V1_2, normalize  # noqa: E402
 
-JOINT = re.compile(r"(?<=[\u0621-\u0652])(?=[A-Za-z])|(?<=[A-Za-z])(?=[\u0621-\u0652])")
-JOIN = replace(ARZEN_V1, plus="join")
 PROFILES = {
     "project": lambda s: normalize(s),
-    "split_script": lambda s: JOINT.sub(" ", normalize(s)),
+    "v1.2": lambda s: normalize(s, ARZEN_V1_2),
     "join": lambda s: normalize(s, JOIN),
     "minimal": lambda s: normalize(s, replace(JOIN, alef=False, ya=False, ta_marbuta=False)),
 }

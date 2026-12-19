@@ -1,5 +1,7 @@
 # CTC arm: handover to Person 4 (Scoring & Writing)
 
+> **Scored with rule v1.2.** Current numbers (rule v1.3) are in `results/RESULTS_v1.3.md`. The conclusions are unchanged.
+
 From Person 1 (CTC), 2026-12-11. Everything here is on the **dev split only**: preliminary, with the test split still locked. Hotword weight is 10, the pyctcdecode default; it was **not tuned**. E4 and E5 have not been run yet.
 
 ---

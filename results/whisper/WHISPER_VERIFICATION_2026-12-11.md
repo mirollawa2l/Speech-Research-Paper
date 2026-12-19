@@ -1,5 +1,7 @@
 # Whisper arm: verification of results and CTC vs Whisper comparison (2026-12-11)
 
+> **Scored with rule v1.2.** Current numbers (rule v1.3) are in `results/RESULTS_v1.3.md`. The conclusions are unchanged.
+
 Prepared by Person 1 (CTC arm) for the team. Data: `manifests/dev_terms_v1.tsv` (492 dev utterances, 13 recordings, 9,775 reference words, 330 term occurrences). Scoring: the shared `evaluation/metrics.py` (normalisation `arzen_v1.2-provisional`, 95% CIs by recording, 1,000 bootstrap draws, seed 0). The test split was not used.
 
 ## 1. Summary

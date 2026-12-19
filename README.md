@@ -62,7 +62,7 @@ Speech-Research-Paper/
 │   ├── make_manifest.py      the ONLY way to select utterances / cut clips
 │   └── make_dev_terms.py     builds manifests/dev_terms_v1.tsv
 ├── evaluation/               Person 4 (shared: change only by agreement)
-│   ├── normalize.py          text normalisation, policy arzen_v1.2 (provisional)
+│   ├── normalize.py          text normalisation, policy arzen_v1.3 (provisional)
 │   ├── metrics.py            all metrics + bootstrap CIs (score / compare)
 │   └── test_metrics.py       hand-worked tests: run after ANY change
 ├── lexicon/                  shared evaluation term list (train only)
@@ -187,13 +187,15 @@ How the metrics are defined (see the header of `evaluation/metrics.py`):
 
 ## Text normalisation (`evaluation/normalize.py`)
 
-Policy **`arzen_v1.2`, provisional** until the team confirms it. It is applied identically to references and hypotheses:
+Policy **`arzen_v1.3`, provisional** until the team confirms it. It is applied identically to references and hypotheses:
 
-NFKC, removal of invisible characters → Arabic-Indic digits to ASCII → `[HES]`, `[LAUGHTER]`, `[HUM]` dropped (other tags kept as `[tag]`) → **`*` splits** (`bachelor*project` → `bachelor project`) → **`+` splits** (`ال+vacations` → `ال vacations`) → diacritics and tatweel removed → alef / ya unified, ta marbuta → ha → Latin lowercased → punctuation → space.
+NFKC, removal of invisible characters → Arabic-Indic digits to ASCII → `[HES]`, `[LAUGHTER]`, `[HUM]` dropped (other tags kept as `[tag]`) → **`*` splits** (`bachelor*project` → `bachelor project`) → **`+` splits** (`ال+vacations` → `ال vacations`) → diacritics and tatweel removed → **touching Arabic and Latin letters split** (`الhobbies` → `ال hobbies`) → alef / ya unified, ta marbuta → ha → Latin lowercased → punctuation → space.
 
 **Why `+` splits (decided 2026-12-09):** Metro writes the article apart from the English word (`ال vacations`). With the old *join* rule the reference became `الvacations`, so every case counted as an error and the English term was no longer a separate word for term matching. On Metro E0 dev200, WER was 14.8% with *join* vs 9.6% with *split*. The old rule is kept as the sensitivity profile `ARZEN_JOIN_CLITICS`.
 
 **Why `*` splits (decided 2026-12-10):** in train, all 297 `*` marks join the words of an English compound (`ال+dream*job`, `ال+R*and*D`). Metro writes these with spaces (`ال dream job`), so deleting `*` (the old rule) made them unmatchable. Metro E0 WER on dev200 went from 9.64% to 8.79%. The old rule is kept as `ARZEN_STRIP_ASTERISK`.
+
+**Why touching scripts split (decided 2026-12-20):** references mark the article with `+`, which we split, but Sirocco and sometimes Whisper write `الhobbies` as one word, so correctly heard terms counted as missed. References and lists are not affected. The old rule is kept as `ARZEN_V1_2`.
 
 ---
 
@@ -242,15 +244,16 @@ CTC results for write-up: **`results/ctc/HANDOVER.md`** (Methods facts, tables, 
 |---|---|
 | Dataset splits verified (3,344 / 1,402 / 1,470) | done |
 | Shared dev200 manifest (seed 42) | done: `manifests/dev200_seed42.tsv` |
-| Normalisation | v1.2 provisional (`+` and `*` split); `*` audit done on train |
-| Metrics + bootstrap | done; 7 hand-worked tests pass (code check, not ASR results) |
+| Normalisation | v1.3 provisional (`+`, `*` and touching Arabic/Latin letters split); `*` audit done on train |
+| Metrics + bootstrap | done; 8 hand-worked tests pass (code check, not ASR results) |
 | CTC E0 (Metro greedy, dev200) | done (v1.2): WER 8.79% [6.62, 11.72], CER 4.57% [3.16, 6.49], term recall 84.4% [67.5, 97.4] on only 45 term occurrences; CIs by recording → `results/ctc/E0_greedy_dev200.json` |
 | Term lexicon (train only) | done: `lexicon/terms_rare_v1.txt`, 603 rare English terms |
 | `dev_terms` set and E1–E3 lists | done: `manifests/dev_terms_v1.tsv`, `lists/dev_terms_v1/` |
 | CTC E0 on dev_terms | done: WER 8.89% [7.12, 10.90]; term recall 85.8% [79.2, 92.1] on 330 occurrences; term precision 99.3%; 2 false insertions (0.20 per 1k words) → `results/ctc/E0_greedy_dev_terms_*.json` |
 | CTC hotword decoding on real Metro logits | done: works with Metro's BPE labels (pyctcdecode, no LM); see `ctc/README.md` |
 | CTC E0–E3 on dev_terms (weight 10) | done: E2 recall 86.7→97.3%, WER 8.68→8.24%; E1 same recall but 17 false insertions (vs 2); E3 changed nothing → `results/ctc/dev_terms_w10/` |
-| CTC E4 (size × relevance), E5 (weight sweep) | next |
+| CTC model | Metro was trained on ArzEn; replaced by Sirocco, pending its authors' answer → `results/ctc/MODEL_COMPARISON_2026-12-19.md` |
+| **Current results, E0–E5 (Sirocco, Whisper large-v3)** | done on dev → **`results/RESULTS_v1.3.md`** |
 | Whisper dev200 runs | to redo (earlier runs looped, WER unreliable) |
 | Test-split run | locked |
 

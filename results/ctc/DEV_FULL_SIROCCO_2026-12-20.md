@@ -1,5 +1,7 @@
 # Sirocco on the full ArzEn dev set (E0 and E1, 2026-12-20)
 
+> **Scored with rule v1.2.** Current numbers (rule v1.3) are in `results/RESULTS_v1.3.md`. The conclusions are unchanged.
+
 All 1,402 dev utterances (13 recordings, 24,717 reference words), `manifests/dev_full.tsv`. Test split not used.
 E1 = the full 603-term list, built from train only, so no dev answers are used. The decoding settings were studied on 492 of these clips, so this is not a held-out result.
 **Provisional:** valid only if Sirocco was not trained on ArzEn (authors asked, answer pending).
