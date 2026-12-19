@@ -1,0 +1,68 @@
+{
+ "E0": {
+  "project": {
+   "wer": 23.26,
+   "cer": 8.25,
+   "ref_words": 24717
+  },
+  "split_script": {
+   "wer": 21.6,
+   "cer": 8.05,
+   "ref_words": 24717
+  },
+  "join": {
+   "wer": 23.29,
+   "cer": 8.19,
+   "ref_words": 23993
+  },
+  "minimal": {
+   "wer": 29.4,
+   "cer": 9.69,
+   "ref_words": 23993
+  }
+ },
+ "E1_w10": {
+  "project": {
+   "wer": 22.54,
+   "cer": 8.26,
+   "ref_words": 24717
+  },
+  "split_script": {
+   "wer": 21.38,
+   "cer": 8.17,
+   "ref_words": 24717
+  },
+  "join": {
+   "wer": 23.6,
+   "cer": 8.36,
+   "ref_words": 23993
+  },
+  "minimal": {
+   "wer": 29.71,
+   "cer": 9.86,
+   "ref_words": 23993
+  }
+ },
+ "E1_w4": {
+  "project": {
+   "wer": 22.57,
+   "cer": 8.01,
+   "ref_words": 24717
+  },
+  "split_script": {
+   "wer": 21.26,
+   "cer": 7.88,
+   "ref_words": 24717
+  },
+  "join": {
+   "wer": 23.32,
+   "cer": 8.06,
+   "ref_words": 23993
+  },
+  "minimal": {
+   "wer": 29.43,
+   "cer": 9.56,
+   "ref_words": 23993
+  }
+ }
+}
