@@ -57,4 +57,4 @@ Yes, on the searches so far, if worded narrowly. Closest work:
 Safe wording: "To our knowledge, no prior work measures how the relevance, size and strength of a term list affect term recall and false insertions in Egyptian Arabic-English code-switched speech, without training."
 
 Avoid: "first contextual ASR for Arabic", "first hotword biasing for code-switching".
-The systematic search promised in the proposal (ACL Anthology, IEEE Xplore, ISCA, arXiv) is still to be done. The proposal's note that Essam et al. was not read can now be removed.
+See `LITERATURE_SEARCH_2026-12-20.md` for the first round of the systematic search, including closer papers (EGHR, Clinera). The proposal's note that Essam et al. was not read can now be removed.
