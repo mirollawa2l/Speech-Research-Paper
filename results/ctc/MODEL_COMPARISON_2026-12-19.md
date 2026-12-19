@@ -1,5 +1,7 @@
 # CTC arm: choosing a replacement for Metro (2026-12-19)
 
+> **Scored with rule v1.2.** Current numbers (rule v1.3) are in `results/RESULTS_v1.3.md`. The conclusions are unchanged.
+
 **Status: draft for the team. The choice depends on one open question (section 5).**
 
 Data: `manifests/dev_terms_v1.tsv` (492 dev utterances, 13 recordings, 9,775 reference words, 330 term occurrences). Scoring: `evaluation/metrics.py`, normalisation `arzen_v1.2-provisional`, 95% CIs by recording (1,000 bootstrap draws, seed 0). The test split was not used. All percentages are on dev.

@@ -1,5 +1,7 @@
 # Essam et al. (2026) and published ArzEn results vs our work
 
+> **Scored with rule v1.2.** Current numbers (rule v1.3) are in `results/RESULTS_v1.3.md`. The conclusions are unchanged.
+
 ## Essam et al. (2026), full text read
 
 N. Essam, W. Ali, K. Wassif, S. M. Abdou Essawy, H. Mobarz. Confidence Gated Fusion: Dynamic Language Model Integration for Adapting Pretrained Multilingual ASR Models with Text-Only Data. Procedia Computer Science 275 (2026) 301-308. doi:10.1016/j.procs.2026.01.037

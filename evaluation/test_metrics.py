@@ -33,12 +33,12 @@ def test_wer_cer_match_jiwer():
 
 def test_english_tokens_bag():
     c = utterance_counts("الmeeting بتاع ال project و ال deadline", "ال meeting بتاع project project", [])
-    # ref eng: meeting(after + ? no '+', so 'الmeeting' contains latin -> counts as 1 token), project, deadline
+    # ref eng: meeting ('الmeeting' is split where the script changes, v1.3), project, deadline
     assert c["eng_ref"] == 3
     # hyp eng: meeting, project, project
     assert c["eng_hyp"] == 3
-    # matches: project x1 ('الmeeting' != 'meeting')
-    assert c["eng_tp"] == 1
+    # matches: meeting, project x1
+    assert c["eng_tp"] == 2
 
 
 def test_terms_recall_precision_false_insertions():
@@ -64,6 +64,15 @@ def test_terms_are_normalised():
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
         f.write("# comment\nPixHawk\nSoftware-Development\n\n")
     assert load_terms(Path(f.name)) == T("pixhawk", "software development")
+
+
+def test_touching_scripts_are_split():
+    from normalize import ARZEN_V1_2, normalize
+    assert normalize("الhobbies بتاعتي") == normalize("ال+hobbies بتاعتي") == "ال hobbies بتاعتي"
+    assert normalize("بالstage", ARZEN_V1_2) == "بالstage"
+    assert normalize("part2 و3 students'") == normalize("part2 و3 students'", ARZEN_V1_2)
+    c = utterance_counts("ال+hobbies بتاعتي", "الhobbies بتاعتي", T("hobbies"))
+    assert (c["term_tp"], c["word_errors"]) == (1, 0)
 
 
 def test_corpus_is_ratio_of_sums_and_bootstrap_brackets_point():
