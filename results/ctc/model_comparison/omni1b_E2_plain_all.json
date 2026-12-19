@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\omni1b_dev_terms\\hyps\\E2_plain.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": "lists\\dev_terms_v1\\E2.json"
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 5209,
+    "ref_chars": 48088,
+    "char_errors": 15119,
+    "eng_ref": 1661,
+    "eng_hyp": 734,
+    "eng_tp": 285,
+    "term_ref": 330,
+    "term_hyp": 125,
+    "term_tp": 114,
+    "term_fi": 11,
+    "list_ref": 330,
+    "list_hyp": 121,
+    "list_fi": 7,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 5057
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.5328900255754476,
+      "ci95": [
+        0.47946681583278034,
+        0.5822633542042228
+      ]
+    },
+    "cer": {
+      "value": 0.3144027616037265,
+      "ci95": [
+        0.26808309080250164,
+        0.36131070948215704
+      ]
+    },
+    "eng_precision": {
+      "value": 0.388283378746594,
+      "ci95": [
+        0.3190102087300125,
+        0.4404422831689926
+      ]
+    },
+    "eng_recall": {
+      "value": 0.1715833835039133,
+      "ci95": [
+        0.11926099797411092,
+        0.21182111297551087
+      ]
+    },
+    "term_precision": {
+      "value": 0.912,
+      "ci95": [
+        0.8414585753000386,
+        0.9645534388916377
+      ]
+    },
+    "term_recall": {
+      "value": 0.34545454545454546,
+      "ci95": [
+        0.24314586147019102,
+        0.4404089225948871
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 1.1253196930946292,
+      "ci95": [
+        0.41779513513203476,
+        1.989076366964665
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.7161125319693095,
+      "ci95": [
+        0.11206804895285906,
+        1.3628919850990404
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.5364378911636788,
+      "ci95": [
+        0.48044125695350337,
+        0.5890290690042895
+      ]
+    }
+  }
+}

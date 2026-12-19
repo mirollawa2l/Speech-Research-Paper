@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\sirocco_dev_terms\\hyps\\E2_plain.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": "lists\\dev_terms_v1\\E2.json"
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 2239,
+    "ref_chars": 48088,
+    "char_errors": 3834,
+    "eng_ref": 1661,
+    "eng_hyp": 1588,
+    "eng_tp": 1120,
+    "term_ref": 330,
+    "term_hyp": 293,
+    "term_tp": 276,
+    "term_fi": 17,
+    "list_ref": 330,
+    "list_hyp": 282,
+    "list_fi": 6,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 2192
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.2290537084398977,
+      "ci95": [
+        0.20986438378887637,
+        0.2476644188092786
+      ]
+    },
+    "cer": {
+      "value": 0.07972883047745799,
+      "ci95": [
+        0.07096878887631361,
+        0.08885689185614519
+      ]
+    },
+    "eng_precision": {
+      "value": 0.7052896725440806,
+      "ci95": [
+        0.6666666666666666,
+        0.7405608881771987
+      ]
+    },
+    "eng_recall": {
+      "value": 0.6742925948223961,
+      "ci95": [
+        0.62118110692589,
+        0.7281624433888215
+      ]
+    },
+    "term_precision": {
+      "value": 0.9419795221843004,
+      "ci95": [
+        0.9183589829374373,
+        0.9618211103082852
+      ]
+    },
+    "term_recall": {
+      "value": 0.8363636363636363,
+      "ci95": [
+        0.7854384349827387,
+        0.8726722190852626
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 1.7391304347826086,
+      "ci95": [
+        1.0644732556007814,
+        2.4117216783413764
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.6138107416879796,
+      "ci95": [
+        0.28288476459509854,
+        0.9742000367039261
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.2325236024185849,
+      "ci95": [
+        0.21174559459521447,
+        0.2523228618908632
+      ]
+    }
+  }
+}

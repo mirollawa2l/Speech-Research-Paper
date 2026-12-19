@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\sirocco_dev_terms\\hyps\\E0_beam.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": null
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 2395,
+    "ref_chars": 48088,
+    "char_errors": 4064,
+    "eng_ref": 1661,
+    "eng_hyp": 1535,
+    "eng_tp": 988,
+    "term_ref": 330,
+    "term_hyp": 168,
+    "term_tp": 158,
+    "term_fi": 10,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 2270
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.24501278772378515,
+      "ci95": [
+        0.22468795825296148,
+        0.2646734905870945
+      ]
+    },
+    "cer": {
+      "value": 0.08451172849775412,
+      "ci95": [
+        0.07530093424727684,
+        0.09400804528115886
+      ]
+    },
+    "eng_precision": {
+      "value": 0.6436482084690553,
+      "ci95": [
+        0.5908759617641904,
+        0.6878390851854539
+      ]
+    },
+    "eng_recall": {
+      "value": 0.5948223961468995,
+      "ci95": [
+        0.5316939949813965,
+        0.6569637630301713
+      ]
+    },
+    "term_precision": {
+      "value": 0.9404761904761905,
+      "ci95": [
+        0.908389725603466,
+        0.9695168144863267
+      ]
+    },
+    "term_recall": {
+      "value": 0.47878787878787876,
+      "ci95": [
+        0.4022526289032189,
+        0.5400601369005203
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 1.0230179028132993,
+      "ci95": [
+        0.4509341885763068,
+        1.610034607513688
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.24079770870902725,
+      "ci95": [
+        0.21904300001617816,
+        0.2618123373648778
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\mms_dev_terms\\utterances.tsv",
+    "hyp_col": "hyp_greedy_raw",
+    "lists_file": null
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 8213,
+    "ref_chars": 48088,
+    "char_errors": 23415,
+    "eng_ref": 1661,
+    "eng_hyp": 0,
+    "eng_tp": 0,
+    "term_ref": 330,
+    "term_hyp": 0,
+    "term_tp": 0,
+    "term_fi": 0,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 7910
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.8402046035805627,
+      "ci95": [
+        0.8167392242545427,
+        0.8635877789339991
+      ]
+    },
+    "cer": {
+      "value": 0.4869198136749293,
+      "ci95": [
+        0.45523839384834525,
+        0.5174878924612902
+      ]
+    },
+    "eng_precision": {
+      "value": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    },
+    "eng_recall": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "term_precision": {
+      "value": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    },
+    "term_recall": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.8390792404794738,
+      "ci95": [
+        0.8154899105412302,
+        0.862359410033116
+      ]
+    }
+  }
+}

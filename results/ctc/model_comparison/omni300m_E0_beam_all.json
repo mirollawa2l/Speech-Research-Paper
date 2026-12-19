@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\omni300m_dev_terms\\hyps\\E0_beam.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": null
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 6338,
+    "ref_chars": 48088,
+    "char_errors": 17908,
+    "eng_ref": 1661,
+    "eng_hyp": 770,
+    "eng_tp": 59,
+    "term_ref": 330,
+    "term_hyp": 12,
+    "term_tp": 10,
+    "term_fi": 2,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 6100
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.648388746803069,
+      "ci95": [
+        0.5988654111378774,
+        0.6928350136651095
+      ]
+    },
+    "cer": {
+      "value": 0.372400598902013,
+      "ci95": [
+        0.3243182870163229,
+        0.41762409082809215
+      ]
+    },
+    "eng_precision": {
+      "value": 0.07662337662337662,
+      "ci95": [
+        0.03124713827838828,
+        0.12258851085725521
+      ]
+    },
+    "eng_recall": {
+      "value": 0.03552077062010837,
+      "ci95": [
+        0.014170862587041637,
+        0.056683586527095306
+      ]
+    },
+    "term_precision": {
+      "value": 0.8333333333333334,
+      "ci95": [
+        0.5714285714285714,
+        1.0
+      ]
+    },
+    "term_recall": {
+      "value": 0.030303030303030304,
+      "ci95": [
+        0.008953236774706351,
+        0.054063246920389774
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.20460358056265984,
+      "ci95": [
+        0.0,
+        0.5193551647156959
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.6470775432269015,
+      "ci95": [
+        0.5952367731835426,
+        0.6931966328809788
+      ]
+    }
+  }
+}
