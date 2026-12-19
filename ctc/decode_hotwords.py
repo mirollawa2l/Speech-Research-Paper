@@ -57,10 +57,39 @@ def expand(term: str, case_variants: bool, al_variants: bool) -> list[str]:
     return list(dict.fromkeys(forms))
 
 
+class _WordMatcher:
+    """Same matches as pyctcdecode's whole-word regex, by set lookup (the regex is very slow on long lists)."""
+
+    def __init__(self, words: set[str]) -> None:
+        self.words = words
+
+    def findall(self, text: str) -> list[str]:
+        return [w for w in text.split() if w in self.words]
+
+
+def _fast_hotwords() -> None:
+    """Replace only HOW pyctcdecode finds listed words; scores are unchanged. Also reuse the scorer of a repeated list."""
+    from pyctcdecode import decoder as d
+    from pygtrie import CharTrie
+    cache: dict = {}
+
+    class FastScorer(d.HotwordScorer):
+        @classmethod
+        def build_scorer(cls, hotwords=None, weight=10.0):
+            words = tuple(u for h in (hotwords or []) for u in h.split())
+            if (words, weight) not in cache:
+                cache.clear()
+                cache[words, weight] = cls(_WordMatcher(set(words)), CharTrie.fromkeys(sorted(words, key=len)), weight)
+            return cache[words, weight]
+
+    d.HotwordScorer = FastScorer
+
+
 def _init(labels: list[str], cfg: dict) -> None:
     import logging
     logging.getLogger("pyctcdecode").setLevel(logging.ERROR)   # silences the no-kenlm notice
     from pyctcdecode import build_ctcdecoder
+    _fast_hotwords()
     global _DECODER, _CFG
     _DECODER = build_ctcdecoder(labels=labels)
     _CFG = cfg
