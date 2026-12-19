@@ -104,4 +104,4 @@ python ctc/decode_hotwords.py --run ../outputs/sirocco_dev_terms --labels ../out
 # Omnilingual:  ctc/dump_omni_logits.py  (WSL Ubuntu, omnilingual-asr 0.1.0, fairseq2 0.6)
 ```
 
-The new options in `decode_hotwords.py` are off by default; a Metro E2 re-run gave identical output on 60 of 60 utterances. E1 with Sirocco takes about 40 minutes on CPU.
+The new options in `decode_hotwords.py` are off by default; a Metro E2 re-run gave identical output on 60 of 60 utterances. E1 with Sirocco took about 40 minutes when first run; after a later speed-up (identical output) it takes 7 seconds.
