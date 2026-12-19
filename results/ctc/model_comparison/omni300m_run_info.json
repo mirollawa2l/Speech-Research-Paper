@@ -1,0 +1,15 @@
+{
+  "model": "omniASR_CTC_300M",
+  "manifest": "manifests/dev_terms_v1.tsv",
+  "n_utts": 492,
+  "total_audio_s": 4125.42,
+  "vocab_size": 9812,
+  "blank_id": 0,
+  "stored_columns": 195,
+  "frames": 205902,
+  "frames_best_token_not_stored": 242,
+  "preprocessing": "layer_norm waveform, batch size 1, float16 weights",
+  "torch": "2.8.0+cu128",
+  "python": "3.12.3",
+  "runtime_s": 264.9
+}

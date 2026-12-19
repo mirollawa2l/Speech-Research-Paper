@@ -1,0 +1,17 @@
+{
+  "model": "AI71ai/Sirocco-ASR-v1",
+  "revision": "c3abe7b714b0ae525bee8271d4f779ea961924e6",
+  "part": "encoder + CTC head only, digits=False, latin=False",
+  "manifest": "manifests\\dev_terms_v1.tsv",
+  "n_utts": 492,
+  "total_audio_s": 4125.42,
+  "vocab_size": 16385,
+  "stored_columns": 10380,
+  "blank_column": 0,
+  "frames": 51788,
+  "frames_best_token_not_stored": 28,
+  "torch": "2.8.0+cu126",
+  "transformers": "5.14.1",
+  "python": "3.12.6",
+  "runtime_s": 109.8
+}

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\sirocco_dev_terms\\hyps_split\\E3_caseal.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": "lists\\dev_terms_v1\\E3.json"
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 2169,
+    "ref_chars": 48088,
+    "char_errors": 3929,
+    "eng_ref": 1661,
+    "eng_hyp": 1548,
+    "eng_tp": 1106,
+    "term_ref": 330,
+    "term_hyp": 219,
+    "term_tp": 202,
+    "term_fi": 17,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 2119
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.2218925831202046,
+      "ci95": [
+        0.200378085065167,
+        0.24473522098352604
+      ]
+    },
+    "cer": {
+      "value": 0.08170437531192813,
+      "ci95": [
+        0.07211362498188015,
+        0.09186072288470722
+      ]
+    },
+    "eng_precision": {
+      "value": 0.7144702842377261,
+      "ci95": [
+        0.6691214296683047,
+        0.7536274685320233
+      ]
+    },
+    "eng_recall": {
+      "value": 0.6658639373871162,
+      "ci95": [
+        0.6055667630496857,
+        0.723417131645104
+      ]
+    },
+    "term_precision": {
+      "value": 0.9223744292237442,
+      "ci95": [
+        0.854619135195244,
+        0.9690721649484536
+      ]
+    },
+    "term_recall": {
+      "value": 0.6121212121212121,
+      "ci95": [
+        0.5392294565502757,
+        0.6740947075208914
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 1.7391304347826086,
+      "ci95": [
+        0.6337018569981039,
+        3.253719939768161
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.22477988755701708,
+      "ci95": [
+        0.20250040629755228,
+        0.24791725812736584
+      ]
+    }
+  }
+}

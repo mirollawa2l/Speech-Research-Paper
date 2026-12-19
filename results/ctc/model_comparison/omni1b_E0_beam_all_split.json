@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\omni1b_dev_terms\\hyps_split\\E0_beam.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": null
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 5657,
+    "ref_chars": 48088,
+    "char_errors": 15755,
+    "eng_ref": 1661,
+    "eng_hyp": 843,
+    "eng_tp": 212,
+    "term_ref": 330,
+    "term_hyp": 39,
+    "term_tp": 30,
+    "term_fi": 9,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 5484
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.5787212276214834,
+      "ci95": [
+        0.5223692996972589,
+        0.6341093600677042
+      ]
+    },
+    "cer": {
+      "value": 0.32762851439028445,
+      "ci95": [
+        0.27925358566775776,
+        0.3785147345518207
+      ]
+    },
+    "eng_precision": {
+      "value": 0.2514827995255042,
+      "ci95": [
+        0.15150956055015097,
+        0.3127148768781051
+      ]
+    },
+    "eng_recall": {
+      "value": 0.127633955448525,
+      "ci95": [
+        0.06258570675105486,
+        0.18109574569431874
+      ]
+    },
+    "term_precision": {
+      "value": 0.7692307692307693,
+      "ci95": [
+        0.6363636363636364,
+        0.907029598308668
+      ]
+    },
+    "term_recall": {
+      "value": 0.09090909090909091,
+      "ci95": [
+        0.047265171613331124,
+        0.1380333471416736
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.9207161125319693,
+      "ci95": [
+        0.21532288402113914,
+        1.681829271095708
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.581733319189562,
+      "ci95": [
+        0.5221370859792853,
+        0.6389216481961226
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\omni1b_dev_terms\\utterances.tsv",
+    "hyp_col": "hyp_greedy_raw",
+    "lists_file": null
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 5392,
+    "ref_chars": 48088,
+    "char_errors": 15461,
+    "eng_ref": 1661,
+    "eng_hyp": 710,
+    "eng_tp": 184,
+    "term_ref": 330,
+    "term_hyp": 31,
+    "term_tp": 26,
+    "term_fi": 5,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 5173
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.5516112531969309,
+      "ci95": [
+        0.4948267920509198,
+        0.6031589615747652
+      ]
+    },
+    "cer": {
+      "value": 0.321514723007819,
+      "ci95": [
+        0.27271028996271335,
+        0.37133592743986926
+      ]
+    },
+    "eng_precision": {
+      "value": 0.2591549295774648,
+      "ci95": [
+        0.1649613649182177,
+        0.31025901639344255
+      ]
+    },
+    "eng_recall": {
+      "value": 0.11077664057796509,
+      "ci95": [
+        0.05650359511018401,
+        0.15501774673225124
+      ]
+    },
+    "term_precision": {
+      "value": 0.8387096774193549,
+      "ci95": [
+        0.7272727272727273,
+        0.9583333333333334
+      ]
+    },
+    "term_recall": {
+      "value": 0.07878787878787878,
+      "ci95": [
+        0.04613981762917933,
+        0.11476986128625472
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.5115089514066496,
+      "ci95": [
+        0.09497693424055466,
+        1.0297910645393895
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.5487429723135674,
+      "ci95": [
+        0.4898163745481825,
+        0.6026556296373076
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\omni1b_dev_terms\\hyps\\E0_beam.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": null
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 5327,
+    "ref_chars": 48088,
+    "char_errors": 15553,
+    "eng_ref": 1661,
+    "eng_hyp": 714,
+    "eng_tp": 187,
+    "term_ref": 330,
+    "term_hyp": 33,
+    "term_tp": 26,
+    "term_fi": 7,
+    "list_ref": 0,
+    "list_hyp": 0,
+    "list_fi": 0,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 5118
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.5449616368286445,
+      "ci95": [
+        0.48975789494204375,
+        0.597512161116153
+      ]
+    },
+    "cer": {
+      "value": 0.32342788221593743,
+      "ci95": [
+        0.2743313027347674,
+        0.37391248203213484
+      ]
+    },
+    "eng_precision": {
+      "value": 0.2619047619047619,
+      "ci95": [
+        0.16749480426461263,
+        0.31702794210979646
+      ]
+    },
+    "eng_recall": {
+      "value": 0.11258278145695365,
+      "ci95": [
+        0.05795259152174837,
+        0.15713934929940393
+      ]
+    },
+    "term_precision": {
+      "value": 0.7878787878787878,
+      "ci95": [
+        0.6362878787878787,
+        0.9545454545454546
+      ]
+    },
+    "term_recall": {
+      "value": 0.07878787878787878,
+      "ci95": [
+        0.045272730254526376,
+        0.11707161125319693
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.7161125319693095,
+      "ci95": [
+        0.09799790614456473,
+        1.4921522878223255
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.5429086665959478,
+      "ci95": [
+        0.4845665752102361,
+        0.5960702708360335
+      ]
+    }
+  }
+}

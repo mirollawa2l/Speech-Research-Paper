@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "normalisation": "arzen_v1.2-provisional",
+    "n_utts": 492,
+    "n_units": 13,
+    "unit": "rec_id",
+    "n_boot": 1000,
+    "seed": 0,
+    "n_eval_terms": 603,
+    "terms_file": "lexicon\\terms_rare_v1.txt",
+    "hyps": "..\\outputs\\omni300m_dev_terms\\hyps\\E2_plain.tsv",
+    "hyp_col": "hyp_raw",
+    "lists_file": "lists\\dev_terms_v1\\E2.json"
+  },
+  "totals": {
+    "ref_words": 9775,
+    "word_errors": 6216,
+    "ref_chars": 48088,
+    "char_errors": 17507,
+    "eng_ref": 1661,
+    "eng_hyp": 787,
+    "eng_tp": 171,
+    "term_ref": 330,
+    "term_hyp": 120,
+    "term_tp": 111,
+    "term_fi": 9,
+    "list_ref": 330,
+    "list_hyp": 118,
+    "list_fi": 7,
+    "nonterm_ref_words": 9427,
+    "nonterm_errors": 6050
+  },
+  "metrics": {
+    "wer": {
+      "value": 0.6359079283887468,
+      "ci95": [
+        0.5879447141064637,
+        0.680796809112304
+      ]
+    },
+    "cer": {
+      "value": 0.3640617201796706,
+      "ci95": [
+        0.31654010886810946,
+        0.4090334841910034
+      ]
+    },
+    "eng_precision": {
+      "value": 0.21728081321473952,
+      "ci95": [
+        0.148891918927287,
+        0.27567184117965365
+      ]
+    },
+    "eng_recall": {
+      "value": 0.10295003010234799,
+      "ci95": [
+        0.07530273226840797,
+        0.12853438165281283
+      ]
+    },
+    "term_precision": {
+      "value": 0.925,
+      "ci95": [
+        0.8711018315346379,
+        0.9868463773069036
+      ]
+    },
+    "term_recall": {
+      "value": 0.33636363636363636,
+      "ci95": [
+        0.25366789215686275,
+        0.40674221729718585
+      ]
+    },
+    "term_fi_per_1k": {
+      "value": 0.9207161125319693,
+      "ci95": [
+        0.1122026041363005,
+        1.9555083506390942
+      ]
+    },
+    "list_fi_per_1k": {
+      "value": 0.7161125319693095,
+      "ci95": [
+        0.0,
+        1.6989106029284622
+      ]
+    },
+    "nonterm_wer": {
+      "value": 0.6417736289381564,
+      "ci95": [
+        0.5911428501519489,
+        0.6873840310023164
+      ]
+    }
+  }
+}
