@@ -1,0 +1,99 @@
+{
+  "seed": 42,
+  "n_utts": 492,
+  "own_terms_total": 296,
+  "min_session_terms": 9,
+  "cells": {
+    "E4_k4_rel0": {
+      "k": 4,
+      "relevance": 0.0,
+      "own_terms_listed": 0
+    },
+    "E4_k4_rel25": {
+      "k": 4,
+      "relevance": 0.25,
+      "own_terms_listed": 246
+    },
+    "E4_k4_rel100": {
+      "k": 4,
+      "relevance": 1.0,
+      "own_terms_listed": 296
+    },
+    "E4_k8_rel0": {
+      "k": 8,
+      "relevance": 0.0,
+      "own_terms_listed": 0
+    },
+    "E4_k8_rel25": {
+      "k": 8,
+      "relevance": 0.25,
+      "own_terms_listed": 286
+    },
+    "E4_k8_rel100": {
+      "k": 8,
+      "relevance": 1.0,
+      "own_terms_listed": 296
+    },
+    "E4_k16_rel0": {
+      "k": 16,
+      "relevance": 0.0,
+      "own_terms_listed": 0
+    },
+    "E4_k16_rel25": {
+      "k": 16,
+      "relevance": 0.25,
+      "own_terms_listed": 296
+    },
+    "E4_k32_rel0": {
+      "k": 32,
+      "relevance": 0.0,
+      "own_terms_listed": 0
+    },
+    "E4_k32_rel25": {
+      "k": 32,
+      "relevance": 0.25,
+      "own_terms_listed": 296
+    },
+    "E4_k64_rel0": {
+      "k": 64,
+      "relevance": 0.0,
+      "own_terms_listed": 0
+    },
+    "E4own_k4": {
+      "k": 4,
+      "relevance": null,
+      "own_terms_listed": 296
+    },
+    "E4own_k16": {
+      "k": 16,
+      "relevance": null,
+      "own_terms_listed": 296
+    },
+    "E4own_k64": {
+      "k": 64,
+      "relevance": null,
+      "own_terms_listed": 296
+    },
+    "E4own_k128": {
+      "k": 128,
+      "relevance": null,
+      "own_terms_listed": 296
+    },
+    "E4own_k256": {
+      "k": 256,
+      "relevance": null,
+      "own_terms_listed": 296
+    },
+    "E4own_k500": {
+      "k": 500,
+      "relevance": null,
+      "own_terms_listed": 296
+    }
+  },
+  "dropped": {
+    "E4_k16_rel100": "119 utterances cannot fill the list",
+    "E4_k32_rel100": "492 utterances cannot fill the list",
+    "E4_k64_rel25": "119 utterances cannot fill the list",
+    "E4_k64_rel100": "492 utterances cannot fill the list"
+  }
+}
