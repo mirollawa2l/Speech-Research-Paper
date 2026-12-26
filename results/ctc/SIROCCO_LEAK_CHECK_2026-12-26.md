@@ -1,4 +1,4 @@
-# Was Sirocco trained on ArzEn? Two checks (2026-12-26)
+# Were Sirocco and QwenCleo trained on ArzEn? Two checks (2026-12-26)
 
 **Why:** Sirocco's training data is not public (model card: about 36,000 h, no corpora named; its base model, Cohere Transcribe Arabic, names none either). Its authors did not reply to two emails (19 and about 23 Dec). No paper exists yet.
 
@@ -29,6 +29,18 @@ A model trained on a corpus tends to reproduce its sentences exactly. Metro, tra
 
 Both models do about 20-35% better on the training clips, so the training recordings are easier. Sirocco's gap is no larger than the control's. Clip length does not explain it (Sirocco dev WER reweighted to the training clips' length mix: 22.2).
 
+## QwenCleo (prompting arm), same checks
+
+QwenCleo-ASR (`mohammedaly22/QwenCleo-ASR`, rev 50f6b901) is by the author of Metro, which was trained on ArzEn. Its card names no datasets, only "hundreds of hours of Egyptian podcast speech". Decoded locally with the settings of `e0_alt_asr_colab_v2 (1).ipynb`; dev E0 reproduces the notebook (WER 30.50, term recall 63.03).
+
+| Check | Metro (trained on ArzEn) | QwenCleo | Whisper large-v3 |
+|---|---|---|---|
+| Dev clips transcribed exactly, 12+ words | 27% | **1%** | 0% |
+| Train vs dev, relative CER | | **-12%** [-5.1, +1.2 points] | -27% |
+| Train vs dev, relative Arabic-only CER | | **-14%** [-6.2, +1.2 points] | -34% |
+
+**Result: no sign that QwenCleo has seen ArzEn.** Its train-dev gap is smaller than the control's and its confidence interval includes zero.
+
 ## Limits
 
 - A model trained on all of ArzEn, including dev and test, would show no train-dev gap. Check 1 covers that case, but only for word-for-word memorisation.
@@ -38,4 +50,4 @@ Both models do about 20-35% better on the training clips, so the training record
 
 > Sirocco's training data is not public, and its authors did not answer our enquiry. Two checks found no sign of exposure to ArzEn: it reproduces far fewer dev transcripts verbatim than a model known to be trained on ArzEn text (5% vs 27% of utterances with 12 or more words), and its advantage on ArzEn's training split over dev is no larger than that of Whisper large-v3 (relative CER reduction 35% vs 27%; Arabic-only 24% vs 34%).
 
-Outputs (not committed): `../outputs/sirocco_train300/`, `../outputs/whisper_train300/`.
+Outputs (not committed): `../outputs/sirocco_train300/`, `../outputs/whisper_train300/`, `../outputs/qwencleo/`.
