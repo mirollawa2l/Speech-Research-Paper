@@ -2,6 +2,8 @@
 
 **Vocabulary Relevance and False Insertions**: a university research project (team of 4).
 
+> **Status: work in progress.** Speech Processing course project. All results so far are on the ArzEn **development** set; the final evaluation on the locked test set is still to come. Current numbers: [`results/RESULTS_v1.3.md`](results/RESULTS_v1.3.md). A demo app is in [`demo/`](demo/).
+
 **Research question:** how do vocabulary relevance, list size and bias strength (where supported) affect recognition of rare Arabic–English technical terms and general Arabic accuracy? We also measure **false insertions**, i.e. listed terms that appear in the output even though nobody said them.
 
 The contribution is empirical: a controlled, inference-only comparison and a reusable evaluation protocol. It is not a new architecture.
@@ -252,9 +254,10 @@ CTC results for write-up: **`results/ctc/HANDOVER.md`** (Methods facts, tables, 
 | CTC E0 on dev_terms | done: WER 8.89% [7.12, 10.90]; term recall 85.8% [79.2, 92.1] on 330 occurrences; term precision 99.3%; 2 false insertions (0.20 per 1k words) → `results/ctc/E0_greedy_dev_terms_*.json` |
 | CTC hotword decoding on real Metro logits | done: works with Metro's BPE labels (pyctcdecode, no LM); see `ctc/README.md` |
 | CTC E0–E3 on dev_terms (weight 10) | done: E2 recall 86.7→97.3%, WER 8.68→8.24%; E1 same recall but 17 false insertions (vs 2); E3 changed nothing → `results/ctc/dev_terms_w10/` |
-| CTC model | Metro was trained on ArzEn; replaced by Sirocco, pending its authors' answer → `results/ctc/MODEL_COMPARISON_2026-12-19.md` |
+| CTC model | Metro was trained on ArzEn; replaced by Sirocco-ASR-v1 → `results/ctc/MODEL_COMPARISON_2026-12-19.md`. Its authors did not answer; two checks found no sign that Sirocco or QwenCleo saw ArzEn → `results/ctc/SIROCCO_LEAK_CHECK_2026-12-26.md` |
 | **Current results, E0–E5 (Sirocco, Whisper large-v3)** | done on dev → **`results/RESULTS_v1.3.md`** |
-| Whisper dev200 runs | to redo (earlier runs looped, WER unreliable) |
+| Prompting arm | Whisper large-v3 E0–E4 done (it translates English terms); QwenCleo-ASR E0–E3 on dev_terms and E0–E1 on the full dev set → `results/qwencleo/DEV_FULL_QWENCLEO_2026-12-27.md`; QwenCleo E4 to do |
+| Demo app (Sirocco, term list on/off) | done → `demo/` |
 | Test-split run | locked |
 
 Earlier numbers in `docs/` (e.g. 23.3% WER on 20 dev utterances) come from a different, unknown sample and the old normalisation. Don't compare them with the table above.
@@ -269,8 +272,31 @@ Earlier numbers in `docs/` (e.g. 23.3% WER on 20 dev utterances) come from a dif
 
 ---
 
-## Citation
+## Citation and credits
 
-Hamed, I., Vu, N. T., & Abdennadher, S. (2020). *ArzEn: A Speech Corpus for Code-Switched Egyptian Arabic–English.* LREC 2020. The corpus is licensed CC BY-SA 4.0.
+**Data.** This project uses the ArzEn Speech Corpus:
 
-Metro-ASR Small: `mohammedaly22/Metro-ASR-Small`, revision `7eec4c6006b36ee014901f67d7caab7e16bad6dd` (MIT).
+> Injy Hamed, Ngoc Thang Vu and Slim Abdennadher. 2020. *ArzEn: A Speech Corpus for Code-Switched Egyptian Arabic-English.* In Proceedings of the 12th Language Resources and Evaluation Conference (LREC 2020).
+
+```bibtex
+@inproceedings{Hamed:2020:arzenspeechcorpus,
+    title = "{ArzEn}: A speech corpus for code-switched {E}gyptian {A}rabic-{E}nglish",
+    author = "Injy Hamed and Ngoc Thang Vu and Slim Abdennadher",
+    booktitle = "Proceedings of the 12th Language Resources and Evaluation Conference (LREC)",
+    year = "2020"
+}
+```
+
+The corpus is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Files in this repository that contain ArzEn transcripts or are derived from them (`manifests/`, `lexicon/`, `lists/`, and transcript text in `results/`) are shared under the same licence, CC BY-SA 4.0. No audio from the corpus is included.
+
+**Models** (used as-is, no training):
+- Sirocco-ASR-v1: `AI71ai/Sirocco-ASR-v1`, revision `c3abe7b7` (CC BY-NC 4.0, non-commercial).
+- QwenCleo-ASR: `mohammedaly22/QwenCleo-ASR`, revision `50f6b901`.
+- Whisper large-v3: `openai/whisper-large-v3`.
+- Metro-ASR Small: `mohammedaly22/Metro-ASR-Small`, revision `7eec4c6006b36ee014901f67d7caab7e16bad6dd` (MIT); dropped because it was trained on ArzEn.
+
+**Tools:** pyctcdecode (CTC beam search with hotwords), Gradio (demo).
+
+## Licence
+
+The code in this repository is released under the MIT licence (see [`LICENSE`](LICENSE)). The ArzEn-derived data files listed above are under CC BY-SA 4.0. The models keep their own licences.

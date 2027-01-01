@@ -1,7 +1,7 @@
 """
 Build the term-rich dev evaluation set `dev_terms` (shared by both arms).
 
-Allowed only because the lexicon is already frozen (CLAUDE/README leakage rule):
+Allowed only because the lexicon is already frozen (README leakage rule):
 dev references are used here to FIND utterances that contain lexicon terms,
 never to build or change the lexicon.
 
